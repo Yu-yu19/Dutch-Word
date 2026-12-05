@@ -43,25 +43,211 @@
     input[type="file"] { display: none; }
     .file-label { display: inline-block; padding: 10px 16px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
     .file-label:hover { background: #e2e8f0; }
+    
+    /* 🌙 夜间模式样式 */
+    .dark-mode {
+      --bg-primary: #121212;
+      --bg-secondary: #1e1e1e;
+      --bg-card: #242424;
+      --bg-tertiary: #2c2c2c;
+      --text-primary: #e8e8e8;
+      --text-secondary: #b0b0b0;
+      --text-muted: #888888;
+      --border-color: #3a3a3a;
+      --accent-color: #60a5fa;
+      --accent-light: #1e3a5f;
+      --success-bg: #14532d;
+      --success-text: #86efac;
+      --warning-bg: #78350f;
+      --warning-text: #fde047;
+      --danger-bg: #7f1d1d;
+      --danger-text: #fca5a5;
+    }
+    
+    .dark-mode body {
+      background-color: var(--bg-primary) !important;
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .bg-white,
+    .dark-mode .bg-gray-50 {
+      background-color: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .bg-sky-50 {
+      background-color: var(--bg-tertiary) !important;
+    }
+    
+    .dark-mode .text-sky-800 {
+      color: var(--accent-color) !important;
+    }
+    
+    .dark-mode .text-sky-700 {
+      color: var(--accent-color) !important;
+    }
+    
+    .dark-mode .text-gray-800 {
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .text-gray-500 {
+      color: var(--text-secondary) !important;
+    }
+    
+    .dark-mode .text-gray-400 {
+      color: var(--text-muted) !important;
+    }
+    
+    .dark-mode .border,
+    .dark-mode .rounded-lg {
+      border-color: var(--border-color) !important;
+    }
+    
+    .dark-mode select,
+    .dark-mode input,
+    .dark-mode textarea {
+      background-color: var(--bg-tertiary) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    
+    .dark-mode .bg-sky-100 {
+      background-color: var(--accent-light) !important;
+    }
+    
+    .dark-mode .bg-green-100 {
+      background-color: var(--success-bg) !important;
+    }
+    
+    .dark-mode .text-green-700 {
+      color: var(--success-text) !important;
+    }
+    
+    .dark-mode .bg-red-100 {
+      background-color: var(--danger-bg) !important;
+    }
+    
+    .dark-mode .text-red-700 {
+      color: var(--danger-text) !important;
+    }
+    
+    .dark-mode .book-card {
+      border-color: var(--border-color) !important;
+    }
+
+    /* ---------- 新增：学习页面/卡片 夜间模式样式 ---------- */
+    .dark-mode #page-learn h2,
+    .dark-mode #page-learn h3,
+    .dark-mode #page-learn h4 {
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .card-front {
+      background: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .card-back {
+      background: #2b2b2d !important;
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .card-front h2,
+    .dark-mode .card-front h3,
+    .dark-mode .card-back h2,
+    .dark-mode .card-back h3,
+    .dark-mode .card-back h4 {
+      color: var(--accent-color) !important;
+    }
+    
+    .dark-mode .card-front .text-gray-400,
+    .dark-mode .card-back .text-gray-400,
+    .dark-mode .card-front .text-gray-500,
+    .dark-mode .card-back .text-gray-500 {
+      color: var(--text-secondary) !important;
+    }
+    
+    .dark-mode .example-block.bg-sky-50 {
+      background-color: rgba(30, 58, 95, 0.6) !important;
+    }
+    
+    .dark-mode .example-block.bg-sky-50 p.text-sky-800 {
+      color: #93c5fd !important;
+    }
+    
+    .dark-mode .bg-sky-100.text-sky-700 {
+      background-color: var(--accent-light) !important;
+      color: var(--accent-color) !important;
+    }
+    
+    .dark-mode button.btn-secondary {
+      background-color: var(--bg-tertiary) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+    
+    .dark-mode button.btn-secondary:hover {
+      background-color: var(--border-color) !important;
+    }
+    
+    .dark-mode #learn-empty p.text-xl,
+    .dark-mode #learn-empty p.text-gray-400 {
+      color: var(--text-primary) !important;
+    }
+    
+    .dark-mode .bg-white {
+      background-color: var(--bg-card) !important;
+    }
+    
+    .dark-mode .shadow {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+    }
+    /* 学习页面隐藏顶部导航 */
+    #page-learn ~ div.flex.mb-6 { display: flex; }
+    body.page-learn-mode #nav-bar { display: none !important; }
+    /* 学习页面隐藏主导航栏 */
+    #main-nav-bar.transparent {
+      opacity: 0;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+//* 夜间模式卡片背面 */
+.dark-mode .card-back {
+  background: #2f2b2b !important;
+}
+
+/* 例句区域背景（适配深棕色）*/
+.dark-mode .example-block.bg-sky-50 {
+  background-color: rgba(61, 43, 31, 0.4) !important;
+}
+
   </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
   <div class="max-w-lg mx-auto px-4 py-6">
     <h1 class="text-2xl font-bold text-center text-sky-800 mb-2">🇳🇱🇧🇪 荷兰语单词本</h1>
-    <p class="text-center text-sm text-gray-500 mb-6">本地文件导入 · 自定义词书 · 答错循环直到掌握</p>
+    <p class="text-center text-sm text-gray-500 mb-4">答错反复练习 · 在线高清发音 · 艾宾浩斯复习</p>
     
-    <!-- 口音切换 -->
-    <div class="flex justify-center gap-3 mb-6">
+    <!-- 口音切换 + 夜间模式 -->
+    <div class="flex justify-center gap-3 mb-4">
       <button id="accent-nl" onclick="setAccent('nl-NL')" class="px-4 py-2 border-2 rounded-lg text-sm font-medium accent-btn selected border-sky-500 bg-sky-50">🇳🇱 荷兰口音</button>
       <button id="accent-be" onclick="setAccent('nl-BE')" class="px-4 py-2 border-2 rounded-lg text-sm font-medium accent-btn border-gray-200">🇧🇪 比利时口音</button>
     </div>
-
-    <!-- 主导航 - 已移除「词库」 -->
-    <div class="flex mb-6 bg-gray-200 rounded-lg p-1">
+    <div class="flex justify-center mb-6">
+      <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="px-4 py-2 border-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
+        🌙 夜间模式
+      </button>
+    </div>
+        <!-- 主导航 -->
+    <div id="main-nav-bar" class="flex mb-6 bg-gray-200 rounded-lg p-1">
       <button onclick="showPage('home')" id="tab-home" class="flex-1 py-2 rounded-md text-sm font-medium tab-active">首页</button>
       <button onclick="showPage('book')" id="tab-book" class="flex-1 py-2 rounded-md text-sm font-medium">词书管理</button>
     </div>
-
     <!-- ========== 首页 ========== -->
     <div id="page-home">
       <div class="bg-white rounded-xl shadow p-4 mb-4">
@@ -74,7 +260,6 @@
         <div class="text-lg font-bold text-sky-700 mb-1" id="current-book-display">全部词书</div>
         <p class="text-xs text-gray-500" id="current-book-progress">已掌握 0 / 0 词</p>
       </div>
-
       <div class="bg-white rounded-xl shadow p-4 mb-4">
         <h3 class="font-semibold text-sm mb-2">📊 总体进度</h3>
         <div class="text-center mb-3">
@@ -87,7 +272,6 @@
           <div class="progress-fill" id="total-progress-bar" style="width: 0%"></div>
         </div>
       </div>
-
       <div class="bg-white rounded-xl shadow p-4 mb-4">
         <h3 class="font-semibold text-sm mb-3">🎯 今日学习</h3>
         <div class="grid grid-cols-2 gap-3 mb-4">
@@ -102,7 +286,6 @@
             <span class="text-sm opacity-90" id="new-count-display">0 个</span>
           </button>
         </div>
-
         <div class="flex items-center justify-between bg-gray-50 rounded-lg p-3">
           <span class="text-sm font-medium">学习顺序</span>
           <div class="flex gap-2">
@@ -111,32 +294,28 @@
           </div>
         </div>
       </div>
-
       <div class="bg-white rounded-xl shadow p-4 mb-4">
         <h3 class="font-semibold text-sm mb-3">⚙️ 学习计划</h3>
         <div class="space-y-2 text-sm">
           <div class="flex items-center justify-between">
             <span>每日新单词上限</span>
-            <input type="number" id="daily-new" min="1" max="200" value="20" onchange="saveDailySettings()">
+            <input type="number" id="daily-new" min="1" max="200" value="20" onchange="saveDailySettings()" style="width: 80px;">
           </div>
           <div class="flex items-center justify-between">
             <span>每日复习上限</span>
-            <input type="number" id="daily-review" min="1" max="500" value="100" onchange="saveDailySettings()">
+            <input type="number" id="daily-review" min="1" max="500" value="100" onchange="saveDailySettings()" style="width: 80px;">
           </div>
         </div>
       </div>
-
       <div class="bg-white rounded-xl shadow p-4 mb-4">
         <h3 class="font-semibold text-sm mb-3">📚 我的词书</h3>
         <div id="books-list" class="space-y-2"></div>
       </div>
-
       <div class="bg-sky-50 rounded-xl shadow p-4">
         <h3 class="font-semibold text-sm mb-2">💡 使用提示</h3>
-        <p class="text-xs text-gray-600">1. 创建词书 → 选择TXT文件导入单词<br>2. 答错不计数，放回队列末尾反复出现直到答对<br>3. 格式：每行一个JSON对象，含dutch/zh/en字段</p>
+        <p class="text-xs text-gray-600">1. 创建词书 → 准备TXT文件 → 导入单词<br>2. 答错放回队列反复练习，答对才推进进度<br>3. 连续4次复习答对=已掌握；答错计数清零重算</p>
       </div>
     </div>
-
     <!-- ========== 学习页面 ========== -->
     <div id="page-learn" class="hidden">
       <div class="flex justify-between items-center mb-4">
@@ -146,14 +325,12 @@
         </div>
         <button type="button" onclick="exitLearnMode()" class="btn btn-secondary text-sm">← 返回</button>
       </div>
-
       <div id="learn-empty" class="text-center py-16 hidden">
         <p class="text-5xl mb-4">🎉</p>
-        <p class="text-xl text-gray-600" id="empty-message">今日学习已完成！</p>
+        <p class="text-xl text-gray-600" id="empty-message">今日学习任务完成！</p>
         <p class="text-gray-400 text-sm mt-2">太棒了！明天继续加油 💪</p>
         <button type="button" onclick="exitLearnMode()" class="mt-4 btn btn-primary">返回首页</button>
       </div>
-
       <div id="learn-ready" class="hidden">
         <p class="text-center text-gray-500 mb-4" id="progress-text">1 / 10 · 待重练：0</p>
         <div class="card-container mb-8" onclick="flipCard()">
@@ -206,79 +383,43 @@
         </div>
       </div>
     </div>
-
     <!-- ========== 词书管理页面 ========== -->
     <div id="page-book" class="hidden">
-      <h2 class="text-lg font-bold text-sky-800 mb-4">📖 词书管理</h2>
-      
-      <!-- 创建自定义词书 -->
-      <div class="bg-white rounded-xl shadow p-4 mb-6">
-        <h3 class="font-semibold mb-3">➕ 创建自定义词书</h3>
-        <div class="space-y-3">
-          <div>
-            <label class="text-sm text-gray-500 mb-1 block">词书名称</label>
-            <input type="text" id="new-book-name" placeholder="例如：旅行常用词">
-          </div>
-          <button type="button" onclick="createCustomBook()" class="btn btn-primary">✅ 创建词书</button>
+      <div class="bg-white rounded-xl shadow p-4 mb-4">
+        <h3 class="font-semibold text-sm mb-3">➕ 创建新词书</h3>
+        <div class="flex gap-2">
+          <input type="text" id="new-book-name" placeholder="输入词书名称" class="flex-1">
+          <button type="button" onclick="createCustomBook()" class="btn btn-primary">创建</button>
         </div>
       </div>
-
-      <!-- 导入单词 -->
-      <div class="bg-white rounded-xl shadow p-4 mb-6">
-        <h3 class="font-semibold mb-3">📥 导入单词到词书</h3>
-        <div class="space-y-3 mb-4">
-          <div>
-            <label class="text-sm text-gray-500 mb-1 block">目标词书</label>
-            <select id="target-book">
-              <option value="" disabled selected>请选择目标词书</option>
-            </select>
-          </div>
+      <div class="bg-white rounded-xl shadow p-4 mb-4">
+        <h3 class="font-semibold text-sm mb-3">📥 导入单词</h3>
+        <p class="text-xs text-gray-500 mb-2">格式：每行一个JSON对象</p>
+        <p class="text-xs text-gray-400 mb-3">{"dutch":"...","pron":"...","pos":"...","zh":"...","en":"...","example":"...","exampleZh":"..."}</p>
+        <textarea id="import-text" placeholder="粘贴单词内容..."></textarea>
+        <div class="flex gap-2 mt-3">
+          <label class="file-label">
+            📁 选择TXT文件
+            <input type="file" accept=".txt" onchange="handleFileImport(this)">
+          </label>
+          <button type="button" onclick="importWords()" class="btn btn-primary">📥 导入</button>
         </div>
-
-        <div class="bg-gray-50 rounded-lg p-3 mb-3">
-          <p class="text-xs text-gray-500 mb-1">
-            <strong>每行一个JSON对象：</strong>
-          </p>
-          <p class="text-xs text-gray-400">
-            {"dutch":"ik","pron":"/ɪk/","pos":"pron.","zh":"我","en":"I","example":"Ik ben student.","exampleZh":"我是学生。","category":"代词"}
-          </p>
-        </div>
-
-        <textarea id="import-text" placeholder="粘贴JSON内容，每行一个单词对象..."></textarea>
-        
-        <div class="mt-3 mb-2">
-          <label for="file-upload" class="file-label">📁 选择本地TXT文件</label>
-          <input type="file" id="file-upload" accept=".txt" onchange="handleFileSelect(this)">
-          <span id="file-name" class="text-sm text-gray-500 ml-2">未选择文件</span>
-        </div>
-        
-        <div class="flex flex-wrap gap-3 mt-3">
-          <button type="button" onclick="importWords()" class="btn btn-primary">📥 导入单词</button>
-          <button type="button" onclick="document.getElementById('import-text').value=''" class="btn btn-secondary">清空</button>
-        </div>
-        <p id="import-msg" class="text-sm mt-2 min-h-5"></p>
       </div>
-
-      <!-- 导出/删除词书 -->
       <div class="bg-white rounded-xl shadow p-4">
-        <h3 class="font-semibold mb-3">📦 词书操作</h3>
-        <div class="space-y-3">
-          <div>
-            <label class="text-sm text-gray-500 mb-1 block">选择词书</label>
-            <select id="operate-book">
-              <option value="" disabled selected>请选择词书</option>
-            </select>
-          </div>
-
-          <div class="flex flex-wrap gap-3">
-            <button type="button" onclick="exportBook()" class="btn btn-secondary">📤 导出词书</button>
-            <button type="button" onclick="deleteBook()" class="btn btn-danger">🗑️ 删除词书</button>
-          </div>
+        <h3 class="font-semibold text-sm mb-3">📤 词书操作</h3>
+        <div class="mb-3">
+          <label class="text-sm text-gray-500">选择词书：</label>
+          <select id="operate-book-select" style="max-width: 200px;" onchange="updateOperateButtons()">
+            <option value="">-- 请先创建词书 --</option>
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="exportBook()" class="btn btn-secondary" id="btn-export" disabled>📤 导出</button>
+          <button type="button" onclick="deleteBook()" class="btn btn-danger" id="btn-delete" disabled>🗑️ 删除</button>
         </div>
       </div>
     </div>
   </div>
-
   <script>
     // ========== 全局变量 ==========
     let currentBookId = 'all';
@@ -289,20 +430,85 @@
     let currentWordIndex = 0;
     let currentWord = null;
     let pendingFileContent = '';
-    let failedQueue = []; // 存储本次答错的单词，循环重练
-    const todayDate = new Date().toISOString().slice(0, 10);
+    let failedQueue = [];
+    const todayDate = new Date().toLocaleDateString('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).replace(/\//g, '-');
 
-    // ========== 数据存储结构 ==========
+    // ========== 在线TTS配置 ==========
+    const USE_ONLINE_TTS = true;
+    function playOnlineAudio(text, lang) {
+      if (!text || text.trim() === '') return;
+      
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=tw-ob`;
+      const audio = new Audio(url);
+      audio.crossOrigin = 'anonymous';
+      
+      audio.onerror = () => {
+        console.log('⚠️ 在线发音失败，使用本地语音');
+        speakLocalFallback(text, lang);
+      };
+      
+      audio.play().catch(err => {
+        console.log('⚠️ 播放失败，点击页面后再试');
+      });
+    }
+
+    function speakLocalFallback(text, lang) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = 0.85;
+      utterance.volume = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakWord() {
+      if (!currentWord) return;
+      playOnlineAudio(currentWord.dutch, accent);
+    }
+
+    function speakExample() {
+      if (!currentWord || !currentWord.example || currentWord.example === '暂无例句') return;
+      playOnlineAudio(currentWord.example, accent);
+    }
+
+    // ========== 夜间模式 ==========
+    function initDarkMode() {
+      const isDark = localStorage.getItem('darkMode') === 'true';
+      if (isDark) {
+        document.documentElement.classList.add('dark-mode');
+        updateDarkModeButton(true);
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark-mode');
+      document.documentElement.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', isDark);
+      updateDarkModeButton(isDark);
+    }
+
+    function updateDarkModeButton(isDark) {
+      const btn = document.getElementById('dark-mode-toggle');
+      if (!btn) return;
+      if (isDark) {
+        btn.innerHTML = '☀️ 日间模式';
+        btn.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+        btn.classList.add('bg-yellow-100', 'text-yellow-700', 'hover:bg-yellow-200');
+      } else {
+        btn.innerHTML = '🌙 夜间模式';
+        btn.classList.remove('bg-yellow-100', 'text-yellow-700', 'hover:bg-yellow-200');
+        btn.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-gray-200');
+      }
+    }
+
+    // ========== 数据存储 ==========
     let books = [];
     let vocabulary = {};
-
-    // ========== 初始化 ==========
-    function init() {
-      loadData();
-      loadSettings();
-      updateBooksUI();
-      updateHomeStats();
-    }
 
     function loadData() {
       const savedBooks = localStorage.getItem('dutch_books');
@@ -336,10 +542,20 @@
       dailySettings.newLimit = parseInt(document.getElementById('daily-new').value) || 20;
       dailySettings.reviewLimit = parseInt(document.getElementById('daily-review').value) || 100;
       localStorage.setItem('dailySettings', JSON.stringify(dailySettings));
+      updateHomeStats();
     }
 
-    // ========== 页面切换 ==========
+  // ========== 页面切换 ==========
     function showPage(pageName) {
+      const navBar = document.getElementById('main-nav-bar');
+      
+      // 学习页面隐藏导航栏
+      if (pageName === 'learn') {
+        navBar.classList.add('transparent');
+      } else {
+        navBar.classList.remove('transparent');
+      }
+      
       document.querySelectorAll('#page-home, #page-book, #page-learn').forEach(el => {
         el.classList.add('hidden');
       });
@@ -362,7 +578,8 @@
       updateHomeStats();
     }
 
-    // ========== 口音和顺序设置 ==========
+
+    // ========== 口音设置 ==========
     function setAccent(lang) {
       accent = lang;
       localStorage.setItem('accent', lang);
@@ -372,6 +589,7 @@
       document.getElementById('accent-be').classList.toggle('border-sky-500', lang === 'nl-BE');
     }
 
+    // ========== 学习顺序 ==========
     function setLearnOrder(mode) {
       learnOrderMode = mode;
       document.getElementById('mode-order').classList.toggle('active', mode === 'order');
@@ -380,12 +598,14 @@
 
     // ========== 词书管理UI更新 ==========
     function updateBooksUI() {
-      const selectors = ['current-book-select', 'target-book', 'operate-book'];
+      const selectors = ['current-book-select', 'operate-book-select'];
       selectors.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const selected = el.value;
-        el.innerHTML = id === 'current-book-select' ? '<option value="all">📚 全部词书</option>' : '<option value="" disabled selected>请选择词书</option>';
+        el.innerHTML = id === 'current-book-select' 
+          ? '<option value="all">📚 全部词书</option>' 
+          : '<option value="">-- 请选择词书 --</option>';
         books.forEach(book => {
           el.innerHTML += `<option value="${book.id}">${book.name}</option>`;
         });
@@ -426,12 +646,11 @@
 
     function switchCurrentBook(bookId) {
       currentBookId = bookId;
-      saveToStorage();
+      localStorage.setItem('currentBookId', bookId);
       updateBooksUI();
       updateHomeStats();
     }
 
-    // ========== 获取筛选后的单词列表 ==========
     function getFilteredWords() {
       if (currentBookId === 'all') {
         let all = [];
@@ -443,15 +662,15 @@
       return vocabulary[currentBookId] || [];
     }
 
-    // ========== 更新首页统计 ==========
+    // ========== 首页统计 ==========
     function updateHomeStats() {
       const allWords = getFilteredWords();
       const mastered = allWords.filter(w => w.status === 'mastered').length;
       
       const dueToday = allWords.filter(w => 
         w.nextReview &&
-        w.nextReview <= todayDate && 
-        w.status !== 'mastered' && 
+        w.nextReview <= todayDate &&
+        w.status !== 'mastered' &&
         !w.todayReviewed
       ).slice(0, dailySettings.reviewLimit);
       
@@ -461,14 +680,14 @@
       
       document.getElementById('total-mastered').textContent = mastered;
       document.getElementById('total-words').textContent = allWords.length;
-      document.getElementById('total-progress-bar').style.width = 
-        allWords.length > 0 ? `${(mastered / allWords.length) * 100}%` : '0%';
+      const percent = allWords.length > 0 ? Math.round((mastered / allWords.length) * 100) : 0;
+      document.getElementById('total-progress-bar').style.width = `${percent}%`;
       
       document.getElementById('due-count-display').textContent = `${dueToday.length} 个`;
       document.getElementById('new-count-display').textContent = `${newToday.length} 个`;
     }
 
-    // ========== 自定义词书 ==========
+    // ========== 创建词书 ==========
     function createCustomBook() {
       const nameInput = document.getElementById('new-book-name');
       const name = nameInput.value.trim();
@@ -476,53 +695,40 @@
         alert('请输入词书名称');
         return;
       }
-      const id = 'custom_' + Math.random().toString(36).substr(2, 8);
-      books.push({
-        id,
-        name,
-        level: 'custom',
-        builtIn: false
-      });
+      const id = 'custom_' + Math.random().toString(36).substr(2, 9);
+      books.push({ id, name, level: 'custom' });
       vocabulary[id] = [];
       nameInput.value = '';
       saveToStorage();
       updateBooksUI();
-      updateHomeStats();
       alert(`✅ 词书「${name}」创建成功！`);
     }
 
-    // ========== 文件选择处理 ==========
-    function handleFileSelect(input) {
+    // ========== 文件导入 ==========
+    function handleFileImport(input) {
       const file = input.files[0];
-      if (!file) {
-        document.getElementById('file-name').textContent = '未选择文件';
-        pendingFileContent = '';
-        return;
-      }
-      document.getElementById('file-name').textContent = file.name;
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         pendingFileContent = e.target.result;
+        document.getElementById('import-text').value = pendingFileContent.substring(0, 500) + '...\n(文件已加载，点击导入按钮)';
       };
       reader.readAsText(file);
+      input.value = '';
     }
 
     // ========== 导入单词 ==========
     function importWords() {
-      const targetBook = document.getElementById('target-book').value;
+      const targetBook = document.getElementById('operate-book-select').value;
       const text = document.getElementById('import-text').value.trim();
-      const msgEl = document.getElementById('import-msg');
-      
-      if (!targetBook) {
-        msgEl.textContent = '❌ 请先选择目标词书';
-        msgEl.className = 'text-sm mt-2 text-red-600 min-h-5';
-        return;
-      }
       
       const content = text || pendingFileContent;
+      if (!targetBook) {
+        alert('❌ 请先在上方「词书管理」创建并选择一个目标词书');
+        return;
+      }
       if (!content) {
-        msgEl.textContent = '❌ 请输入单词内容或选择文件';
-        msgEl.className = 'text-sm mt-2 text-red-600 min-h-5';
+        alert('❌ 请粘贴单词内容或选择TXT文件');
         return;
       }
       
@@ -533,7 +739,6 @@
         try {
           let raw = line.trim();
           raw = raw.replace(/[\s,}\]]+$/, '}');
-          
           const word = JSON.parse(raw);
           
           if (!word.dutch || !word.zh || !word.en) {
@@ -541,7 +746,7 @@
           }
           
           vocabulary[targetBook].push({
-            id: `word_${Math.random().toString(36).substr(2, 8)}`,
+            id: `word_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
             dutch: word.dutch,
             pron: word.pron || '',
             pos: word.pos || '',
@@ -562,29 +767,33 @@
           success++;
         } catch (e) {
           failed++;
-          console.log(`第${idx + 1}行解析失败:`, e.message);
+          console.log(`第${idx + 1}行解析失败:`, line, e.message);
         }
       });
       
       pendingFileContent = '';
-      document.getElementById('file-upload').value = '';
-      document.getElementById('file-name').textContent = '未选择文件';
       document.getElementById('import-text').value = '';
       
       saveToStorage();
       updateBooksUI();
       updateHomeStats();
       
-      msgEl.textContent = `✅ 成功导入 ${success} 个单词${failed > 0 ? `，${failed} 行格式错误已跳过` : ''}`;
-      msgEl.className = 'text-sm mt-2 text-green-600 min-h-5';
-      setTimeout(() => {
-        msgEl.textContent = '';
-      }, 5000);
+      alert(`✅ 成功导入 ${success} 个单词${failed > 0 ? `，${failed} 行格式错误已跳过` : ''}`);
+    }
+
+    // ========== 导出/删除按钮状态 ==========
+    function updateOperateButtons() {
+      const select = document.getElementById('operate-book-select');
+      const btnExport = document.getElementById('btn-export');
+      const btnDelete = document.getElementById('btn-delete');
+      const hasSelection = select.value !== '';
+      btnExport.disabled = !hasSelection;
+      btnDelete.disabled = !hasSelection;
     }
 
     // ========== 导出词书 ==========
     function exportBook() {
-      const bookId = document.getElementById('operate-book').value;
+      const bookId = document.getElementById('operate-book-select').value;
       if (!bookId) {
         alert('请先选择要导出的词书');
         return;
@@ -600,44 +809,50 @@
           zh: w.zh,
           en: w.en,
           example: w.example,
-          exampleZh: w.exampleZh,
-          category: w.category
+          exampleZh: w.exampleZh
         }) + '\n';
       });
+      
       const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${book.name}.txt`;
+      a.download = `${book.name}_${new Date().toISOString().slice(0,10)}.txt`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
+    // ========== 删除词书 ==========
     function deleteBook() {
-      const bookId = document.getElementById('operate-book').value;
+      const bookId = document.getElementById('operate-book-select').value;
       if (!bookId) {
         alert('请先选择要删除的词书');
         return;
       }
       const book = books.find(b => b.id === bookId);
-      if (!confirm(`确定要删除词书「${book.name}」吗？所有单词数据将被清空，此操作不可恢复！`)) {
+      if (!confirm(`确定要删除词书「${book.name}」吗？所有单词和学习进度将永久删除，不可恢复！`)) {
         return;
       }
+      
       books = books.filter(b => b.id !== bookId);
       delete vocabulary[bookId];
+      
       if (currentBookId === bookId) {
         currentBookId = 'all';
+        localStorage.setItem('currentBookId', 'all');
       }
+      
       saveToStorage();
       updateBooksUI();
       updateHomeStats();
       alert('✅ 词书已删除');
     }
 
-    // ========== 学习模式 ==========
+    // ========== 开始学习 ==========
     function startLearnMode(mode) {
       let words = getFilteredWords();
-      
       failedQueue = [];
       
       if (mode === 'review') {
@@ -649,123 +864,130 @@
         ).slice(0, dailySettings.reviewLimit);
         document.getElementById('learn-mode-title').textContent = '🔄 复习模式';
       } else {
-        words = words.filter(w => w.status === 'new' && !w.todayNew).slice(0, dailySettings.newLimit);
+        words = words.filter(w =>
+          w.status === 'new' && !w.todayNew
+        ).slice(0, dailySettings.newLimit);
         document.getElementById('learn-mode-title').textContent = '📖 新单词模式';
       }
       
-      if (learnOrderMode === 'shuffle') {
-        currentLearnQueue = shuffleArray(words);
-      } else {
-        currentLearnQueue = [...words];
-      }
-      
-      currentWordIndex = 0;
-      
-      document.getElementById('learn-book-name').textContent =
-        currentBookId === 'all' ? '来自：全部词书' : `来自：${books.find(b => b.id === currentBookId)?.name}`;
-      
-      showPage('learn');
-      
-      if (currentLearnQueue.length === 0) {
+      if (words.length === 0) {
+        showPage('learn'); // 先进入学习页再显示空状态
         document.getElementById('learn-empty').classList.remove('hidden');
         document.getElementById('learn-ready').classList.add('hidden');
         document.getElementById('empty-message').textContent =
           mode === 'review' ? '🎉 今日复习已完成！' : '🎉 今日新单词已学完！';
-      } else {
-        document.getElementById('learn-empty').classList.add('hidden');
-        document.getElementById('learn-ready').classList.remove('hidden');
-        showCurrentWord();
+        return;
       }
-    }
-
-    function shuffleArray(array) {
-      const arr = [...array];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+      
+      if (learnOrderMode === 'shuffle') {
+        words = words.sort(() => Math.random() - 0.5);
       }
-      return arr;
+      
+      currentLearnQueue = words;
+      currentWordIndex = 0;
+      
+      const bookName = currentBookId === 'all' ? '全部词书' : (books.find(b => b.id === currentBookId)?.name || '');
+      document.getElementById('learn-book-name').textContent = `来自：${bookName}`;
+      
+      document.getElementById('learn-empty').classList.add('hidden');
+      document.getElementById('learn-ready').classList.remove('hidden');
+      
+      showPage('learn'); // 进入学习页面
+      showCurrentWord();
     }
-
+    // ========== 显示当前单词 ==========
     function showCurrentWord() {
-      if (currentWordIndex >= currentLearnQueue.length) return;
+      if (currentWordIndex >= currentLearnQueue.length) {
+        if (failedQueue.length > 0) {
+          currentLearnQueue = [...failedQueue];
+          failedQueue = [];
+          currentWordIndex = 0;
+        } else {
+          document.getElementById('learn-empty').classList.remove('hidden');
+          document.getElementById('learn-ready').classList.add('hidden');
+          document.getElementById('empty-message').textContent = '🎉 今日学习任务完成！';
+          return;
+        }
+      }
+      
       currentWord = currentLearnQueue[currentWordIndex];
       
       document.getElementById('progress-text').textContent = 
-        `${currentWordIndex + 1} / ${currentLearnQueue.length} · 待重练：${failedQueue.length}`;
+        `${currentWordIndex + 1}/${currentLearnQueue.length} · 待重练：${failedQueue.length}`;
       
-      const book = books.find(b => b.id === currentWord.bookId);
-      const bookName = book && book.name ? book.name : '自定义';
-      document.getElementById('card-level-tag').textContent = bookName;
-      document.getElementById('card-level-tag-back').textContent = bookName;
+      const bookInfo = books.find(b => vocabulary[b.id]?.some(w => w.id === currentWord.id));
+      const levelTag = bookInfo ? bookInfo.name.replace(/[📚📖]/g, '').trim() : '自定义';
       
+      document.getElementById('card-level-tag').textContent = levelTag;
+      document.getElementById('card-level-tag-back').textContent = levelTag;
       document.getElementById('card-dutch-front').textContent = currentWord.dutch;
-      document.getElementById('card-pron-front').textContent = currentWord.pron || '';
       document.getElementById('card-dutch-back').textContent = currentWord.dutch;
+      document.getElementById('card-pron-front').textContent = currentWord.pron || '';
       document.getElementById('card-pron-back').textContent = currentWord.pron || '';
-            document.getElementById('card-zh').textContent = currentWord.zh;
+      document.getElementById('card-pos').textContent = currentWord.pos || '';
+      document.getElementById('card-zh').textContent = currentWord.zh;
       document.getElementById('card-en').textContent = currentWord.en;
       document.getElementById('card-ex-front').textContent = currentWord.example || '暂无例句';
       document.getElementById('card-ex-back').textContent = currentWord.example || '暂无例句';
       document.getElementById('card-exzh').textContent = currentWord.exampleZh || '';
       
       document.getElementById('word-card').classList.remove('flipped');
-
+      
       setTimeout(() => {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        
-        const wordUtter = new SpeechSynthesisUtterance(currentWord.dutch);
-        wordUtter.lang = accent;
-        wordUtter.rate = 0.8;
-        
-        wordUtter.onend = () => {
-          if (currentWord.example && currentWord.example !== '暂无例句') {
-            setTimeout(() => {
-              const exUtter = new SpeechSynthesisUtterance(currentWord.example);
-              exUtter.lang = accent;
-              exUtter.rate = 0.8;
-              window.speechSynthesis.speak(exUtter);
-            }, 400);
-          }
-        };
-        
-        window.speechSynthesis.speak(wordUtter);
-      }, 600);
+        if (!currentWord) return;
+        speakWord();
+        if (currentWord.example && currentWord.example !== '暂无例句') {
+          setTimeout(() => {
+            speakExample();
+          }, 800);
+        }
+      }, 400);
     }
 
+    // ========== 翻转卡片 ==========
     function flipCard() {
       document.getElementById('word-card').classList.toggle('flipped');
     }
 
+    // ========== 答案反馈 ==========
     function answer(remembered) {
       if (!currentWord) return;
       
       const wordList = vocabulary[currentWord.bookId];
       const wordIndex = wordList.findIndex(w => w.id === currentWord.id);
+      const isReviewMode = currentWord.reviewCount > 0;
       
       if (remembered) {
-        // ✅ 记住了：更新进度，移出队列
-        currentWord.reviewCount++;
-        
-        if (currentWord.reviewCount >= 4) {
-          currentWord.status = 'mastered';
-          currentWord.interval = 9999;
+        if (isReviewMode) {
+          currentWord.reviewCount++;
+          
+          if (currentWord.reviewCount >= 4) {
+            currentWord.status = 'mastered';
+            currentWord.interval = 9999;
+          } else {
+            currentWord.status = 'learning';
+            const intervals = [1, 2, 4, 7];
+            currentWord.interval = intervals[Math.min(currentWord.reviewCount - 1, 3)];
+          }
+          
+          const next = new Date();
+          next.setDate(next.getDate() + currentWord.interval);
+          currentWord.nextReview = next.toISOString().slice(0, 10);
+          
         } else {
-          currentWord.status = 'learning';
-          const intervals = [1, 2, 4, 7];
-          currentWord.interval = intervals[Math.min(currentWord.reviewCount - 1, 3)];
+          if (currentWord.status === 'new') {
+            currentWord.status = 'learning';
+            currentWord.todayNew = true;
+            currentWord.reviewCount = 0;
+            currentWord.interval = 1;
+            const next = new Date();
+            next.setDate(next.getDate() + 1);
+            currentWord.nextReview = next.toISOString().slice(0, 10);
+          }
+          failedQueue = failedQueue.filter(w => w.id !== currentWord.id);
         }
         
-        const next = new Date();
-        next.setDate(next.getDate() + currentWord.interval);
-        currentWord.nextReview = next.toISOString().slice(0, 10);
-        
-        if (currentWord.status === 'new') {
-          currentWord.todayNew = true;
-        }
         currentWord.todayReviewed = true;
-        
         wordList[wordIndex] = currentWord;
         saveToStorage();
         
@@ -773,9 +995,23 @@
         proceedToNextWord();
         
       } else {
-        // 🙅 不认识：放回队尾，不计数、不更新进度
         currentLearnQueue.push(currentLearnQueue[currentWordIndex]);
         failedQueue.push(currentLearnQueue[currentWordIndex]);
+        
+        currentWord.reviewCount = 0;
+        currentWord.interval = 1;
+        
+        const next = new Date();
+        next.setDate(next.getDate() + 1);
+        currentWord.nextReview = next.toISOString().slice(0, 10);
+        
+        if (isReviewMode) {
+          currentWord.todayReviewed = true;
+        }
+        
+        wordList[wordIndex] = currentWord;
+        saveToStorage();
+        
         currentWordIndex++;
         proceedToNextWord();
       }
@@ -785,13 +1021,11 @@
       if (currentWordIndex < currentLearnQueue.length) {
         showCurrentWord();
       } else if (failedQueue.length > 0) {
-        // 队列走完，还有答错的 → 继续重练
         currentLearnQueue = [...failedQueue];
         failedQueue = [];
         currentWordIndex = 0;
         showCurrentWord();
       } else {
-        // ✅ 全部完成
         document.getElementById('learn-empty').classList.remove('hidden');
         document.getElementById('learn-ready').classList.add('hidden');
         document.getElementById('empty-message').textContent = '🎉 今日学习任务完成！';
@@ -799,35 +1033,25 @@
       }
     }
 
-    function speakWord() {
-      if (!currentWord) return;
-      speakText(currentWord.dutch);
-    }
-
-    function speakExample() {
-      if (!currentWord || !currentWord.example || currentWord.example === '暂无例句') return;
-      speakText(currentWord.example);
-    }
-
-    function speakText(text) {
-      if (!text || text.trim() === '') return;
+    // ========== 初始化 ==========
+    function init() {
+      initDarkMode();
+      loadData();
+      loadSettings();
       
-      if (!('speechSynthesis' in window)) {
-        alert('您的浏览器不支持语音朗读功能');
-        return;
+      const savedBook = localStorage.getItem('currentBookId');
+      if (savedBook && (savedBook === 'all' || books.some(b => b.id === savedBook))) {
+        currentBookId = savedBook;
       }
       
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = accent;
-      utterance.rate = 0.8;
-      window.speechSynthesis.speak(utterance);
+      updateBooksUI();
+      updateHomeStats();
+      showPage('home');
     }
 
     document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
-
 
 
